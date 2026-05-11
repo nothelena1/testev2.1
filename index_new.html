@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Secreto</title>
+  <style>
+    :root {
+      --primary: #e74c3c;
+      --secondary: #3498db;
+      --success: #27ae60;
+      --accent: #f39c12;
+      --bg: #f9f9f9;
+      --bg-card: #ffffff;
+      --text: #2c3e50;
+      --text-light: #7f8c8d;
+      --border: #ecf0f1;
+    }
+
+    body.dark-mode {
+      --bg: #1e1e1e;
+      --bg-card: #2a2a2a;
+      --text: #ecf0f1;
+      --text-light: #bdc3c7;
+      --border: #3d3d3d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-content h1 {
+      font-size: 32px;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .header-content p {
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .theme-toggle {
+      background: transparent;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin: 16px 0 12px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .button-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .button-primary:hover {
+      background: #d63c2e;
+    }
+
+    .button-secondary {
+      background: var(--secondary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .button-secondary:hover {
+      background: #2980b9;
+    }
+
+    .button-small {
+      padding: 8px 12px;
+      font-size: 13px;
+      width: auto;
+    }
+
+    .info-box {
+      background: #e8f4f8;
+      border: 1px solid #bdd6e4;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      color: #1e5f7a;
+      font-size: 14px;
+    }
+
+    body.dark-mode .info-box {
+      background: #1e3d4d;
+      border-color: #2d5a73;
+      color: #a0d4ff;
+    }
+
+    .list {
+      list-style: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .list li {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .list li:hover {
+      background: var(--border);
+    }
+
+    .list li:last-child {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--success);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .reveal-card {
+      background: #fef5e7;
+      border: 1px solid #f9d79c;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    body.dark-mode .reveal-card {
+      background: #4a3f1a;
+      border-color: #8b6f47;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    .room-option {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .room-option:hover {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .room-option:hover .room-code {
+      color: #fff;
+    }
+
+    .room-option:hover .room-owner {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .room-code {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .room-owner {
+      color: var(--text-light);
+      font-size: 12px;
+      margin-top: 2px;
+      transition: color 0.2s ease;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <h1>🎁 Amigo Secreto</h1>
+        <p>Crie uma sala e convide seus amigos para o sorteio</p>
+      </div>
+      <button id="themeToggle" class="theme-toggle" title="Alternar tema">🌙</button>
+    </header>
+
+    <!-- Seção: Criar/Entrar -->
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>🚀 Criar Sala</h2>
+        <label for="creatorName">Seu nome</label>
+        <input id="creatorName" type="text" placeholder="Digite seu nome" />
+        <button id="createRoomBtn" class="button-primary">Criar sala</button>
+        <div id="createResult" class="info-box hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2>📋 Entrar em Sala</h2>
+        <label for="joinName">Seu nome</label>
+        <input id="joinName" type="text" placeholder="Digite seu nome" />
+        <label for="joinCode">Código</label>
+        <input id="joinCode" type="text" placeholder="ABC123" />
+        <button id="joinRoomBtn" class="button-primary">Entrar</button>
+        <div id="joinResult" class="info-box hidden"></div>
+      </div>
+    </div>
+
+    <!-- Salas disponíveis -->
+    <div id="availableRooms" class="card hidden">
+      <h2>📌 Salas Disponíveis</h2>
+      <p style="color: var(--text-light); font-size: 14px; margin-bottom: 16px;">Clique para entrar rapidamente</p>
+      <div id="roomsList"></div>
+    </div>
+
+    <!-- Painel da sala -->
+    <div id="roomPanel" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px;">
+        <div>
+          <h2 style="margin: 0 0 4px;">Sala: <span id="roomCodeLabel" style="color: var(--primary);">ABC123</span></h2>
+          <p style="margin: 0; color: var(--text-light); font-size: 14px;">Organizador: <strong><span id="roomOwner"></span></strong></p>
+        </div>
+        <button id="leaveRoomBtn" class="button-secondary button-small">Sair</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="grid grid-2">
+        <div>
+          <h3>Participantes</h3>
+          <ul id="participantsList" class="list"></ul>
+        </div>
+
+        <div>
+          <h3>Adicionar Participante</h3>
+          <label for="newParticipantName">Nome</label>
+          <input id="newParticipantName" type="text" placeholder="Nome do amigo" />
+          <button id="addParticipantBtn" class="button-secondary">Adicionar</button>
+          <div id="addParticipantResult" class="info-box hidden"></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button id="drawBtn" class="button-primary" style="margin-bottom: 12px;">🎲 Sortear Nomes</button>
+      <div id="drawStatus" class="info-box hidden"></div>
+
+      <div id="secretCard" class="reveal-card hidden">
+        <h3>Revelar seu sorteado</h3>
+        <label for="revealName">Escolha seu nome</label>
+        <select id="revealName"></select>
+        <button id="showPairBtn" class="button-primary" style="margin-top: 12px;">Ver amigo secreto</button>
+        <div id="revealResult" class="info-box hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Inicialização
+    const rooms = {};
+    const STORAGE_KEY = 'amigo_secreto_rooms';
+    const THEME_KEY = 'amigo_secreto_theme';
+
+    // Elements
+    const themeToggle = document.getElementById('themeToggle');
+    const createRoomBtn = document.getElementById('createRoomBtn');
+    const joinRoomBtn = document.getElementById('joinRoomBtn');
+    const leaveRoomBtn = document.getElementById('leaveRoomBtn');
+    const addParticipantBtn = document.getElementById('addParticipantBtn');
+    const drawBtn = document.getElementById('drawBtn');
+    const showPairBtn = document.getElementById('showPairBtn');
+    const creatorName = document.getElementById('creatorName');
+    const joinName = document.getElementById('joinName');
+    const joinCode = document.getElementById('joinCode');
+    const newParticipantName = document.getElementById('newParticipantName');
+    const roomPanel = document.getElementById('roomPanel');
+    const participantsList = document.getElementById('participantsList');
+    const roomCodeLabel = document.getElementById('roomCodeLabel');
+    const roomOwner = document.getElementById('roomOwner');
+    const createResult = document.getElementById('createResult');
+    const joinResult = document.getElementById('joinResult');
+    const addParticipantResult = document.getElementById('addParticipantResult');
+    const drawStatus = document.getElementById('drawStatus');
+    const secretCard = document.getElementById('secretCard');
+    const revealName = document.getElementById('revealName');
+    const revealResult = document.getElementById('revealResult');
+    const availableRooms = document.getElementById('availableRooms');
+    const roomsList = document.getElementById('roomsList');
+
+    let currentRoom = null;
+    let currentCode = null;
+
+    // Carregar dados do localStorage
+    function loadRooms() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        try {
+          Object.assign(rooms, JSON.parse(stored));
+        } catch (e) {
+          console.error('Erro ao carregar salas:', e);
+        }
+      }
+    }
+
+    // Salvar dados no localStorage
+    function saveRooms() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
+      updateAvailableRooms();
+    }
+
+    // Gerenciar tema escuro/claro
+    function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.body.classList.add('dark-mode');
+        themeToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark-mode');
+        themeToggle.textContent = '🌙';
+      }
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    });
+
+    function updateAvailableRooms() {
+      const codes = Object.keys(rooms);
+      if (codes.length === 0) {
+        roomsList.innerHTML = '<p style="color: var(--text-light); font-size: 14px;">Nenhuma sala criada ainda.</p>';
+        availableRooms.classList.add('hidden');
+        return;
+      }
+      
+      roomsList.innerHTML = '';
+      codes.forEach(code => {
+        const room = rooms[code];
+        const div = document.createElement('div');
+        div.className = 'room-option';
+        div.innerHTML = `
+          <div>
+            <div class="room-code">${code}</div>
+            <div class="room-owner">${room.owner} • ${room.participants.length} participantes</div>
+          </div>
+        `;
+        div.addEventListener('click', () => {
+          joinCode.value = code;
+          joinCode.focus();
+        });
+        roomsList.appendChild(div);
+      });
+      availableRooms.classList.remove('hidden');
+    }
+
+    function randomCode() {
+      return Math.random().toString(36).slice(2, 8).toUpperCase();
+    }
+
+    function showElement(element) {
+      element.classList.remove('hidden');
+    }
+    function hideElement(element) {
+      element.classList.add('hidden');
+    }
+    function setMessage(element, text) {
+      element.innerHTML = text;
+      showElement(element);
+    }
+
+    function updateParticipants() {
+      participantsList.innerHTML = '';
+      revealName.innerHTML = '';
+      if (!currentRoom) return;
+      currentRoom.participants.forEach(name => {
+        const item = document.createElement('li');
+        item.textContent = name;
+        const status = document.createElement('span');
+        status.className = 'status-pill';
+        status.textContent = name === currentRoom.owner ? 'Organizador' : 'Participante';
+        item.appendChild(status);
+        participantsList.appendChild(item);
+
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        revealName.appendChild(option);
+      });
+    }
+
+    function openRoom(code) {
+      currentRoom = rooms[code];
+      currentCode = code;
+      roomCodeLabel.textContent = code;
+      roomOwner.textContent = currentRoom.owner;
+      updateParticipants();
+      showElement(roomPanel);
+      hideElement(drawStatus);
+      hideElement(revealResult);
+      hideElement(secretCard);
+      window.scrollTo(0, 0);
+    }
+
+    createRoomBtn.addEventListener('click', () => {
+      const name = creatorName.value.trim();
+      if (!name) {
+        setMessage(createResult, '❌ Digite seu nome para criar a sala.');
+        return;
+      }
+      const code = randomCode();
+      rooms[code] = {
+        owner: name,
+        participants: [name],
+        assignments: null,
+        drawn: false,
+      };
+      saveRooms();
+      openRoom(code);
+      setMessage(createResult, `✅ Sala criada! Código: <strong>${code}</strong><br>Compartilhe esse código para que outros entrem.`);
+      creatorName.value = '';
+    });
+
+    joinRoomBtn.addEventListener('click', () => {
+      const name = joinName.value.trim();
+      const code = joinCode.value.trim().toUpperCase();
+      if (!name || !code) {
+        setMessage(joinResult, '❌ Digite seu nome e o código da sala para entrar.');
+        return;
+      }
+      const room = rooms[code];
+      if (!room) {
+        setMessage(joinResult, '❌ Sala não encontrada. Verifique o código.');
+        return;
+      }
+      if (room.participants.includes(name)) {
+        setMessage(joinResult, '❌ Este nome já está na sala. Use outro nome.');
+        return;
+      }
+      room.participants.push(name);
+      room.drawn = false;
+      room.assignments = null;
+      saveRooms();
+      openRoom(code);
+      setMessage(joinResult, `✅ Você entrou na sala ${code}. Aguarde o sorteio.`);
+      joinName.value = '';
+      joinCode.value = '';
+    });
+
+    leaveRoomBtn.addEventListener('click', () => {
+      currentRoom = null;
+      currentCode = null;
+      hideElement(roomPanel);
+      creatorName.value = '';
+      joinName.value = '';
+      joinCode.value = '';
+    });
+
+    addParticipantBtn.addEventListener('click', () => {
+      const name = newParticipantName.value.trim();
+      if (!currentRoom) return;
+      if (!name) {
+        setMessage(addParticipantResult, '❌ Digite o nome do participante.');
+        return;
+      }
+      if (currentRoom.participants.includes(name)) {
+        setMessage(addParticipantResult, '❌ Este nome já está na sala. Escolha outro.');
+        return;
+      }
+      currentRoom.participants.push(name);
+      currentRoom.drawn = false;
+      currentRoom.assignments = null;
+      saveRooms();
+      updateParticipants();
+      setMessage(addParticipantResult, `✅ ${name} adicionado à sala.`);
+      newParticipantName.value = '';
+    });
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function createAssignments(participants) {
+      const givers = [...participants];
+      const receivers = [...participants];
+      shuffle(receivers);
+      for (let i = 0; i < givers.length; i++) {
+        if (givers[i] === receivers[i]) {
+          return createAssignments(participants);
+        }
+      }
+      return givers.reduce((map, giver, index) => {
+        map[giver] = receivers[index];
+        return map;
+      }, {});
+    }
+
+    drawBtn.addEventListener('click', () => {
+      if (!currentRoom) return;
+      const count = currentRoom.participants.length;
+      if (count < 2) {
+        setMessage(drawStatus, '❌ É necessário pelo menos 2 participantes para fazer o sorteio.');
+        return;
+      }
+      currentRoom.assignments = createAssignments(currentRoom.participants);
+      currentRoom.drawn = true;
+      saveRooms();
+      setMessage(drawStatus, '✅ Sorteio concluído! Cada participante pode revelar seu amigo secreto abaixo.');
+      showElement(secretCard);
+      hideElement(revealResult);
+      revealResult.innerHTML = '';
+    });
+
+    showPairBtn.addEventListener('click', () => {
+      if (!currentRoom || !currentRoom.drawn) return;
+      const name = revealName.value;
+      const friend = currentRoom.assignments[name];
+      if (!friend) {
+        setMessage(revealResult, '❌ Selecione um nome válido.');
+        return;
+      }
+      revealResult.innerHTML = `🎁 O amigo secreto de <strong>${name}</strong> é <strong>${friend}</strong>!`;
+      showElement(revealResult);
+    });
+
+    // Inicializar app
+    initTheme();
+    loadRooms();
+    updateAvailableRooms();
+  </script>
+</body>
+</html>
